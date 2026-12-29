@@ -1,0 +1,111 @@
+%-------------------------
+% Mohamed Naveeth M - one-page ATS resume
+% Layout follows "Jake's Resume" by Jake Gutierrez (MIT licence), based on
+% https://github.com/sb2nov/resume
+% To edit: upload this file to Overleaf (New Project > Upload Project) and Recompile.
+%-------------------------
+\documentclass[a4paper,11pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=0.5in]{geometry}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\input{glyphtounicode}
+\pdfgentounicode=1 % makes the text readable by applicant tracking systems
+\hypersetup{pdftitle={Mohamed Naveeth M - Resume},pdfauthor={Mohamed Naveeth M}}
+
+\pagestyle{empty}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\setlength{\parindent}{0pt}
+
+\titleformat{\section}{\vspace{-3pt}\scshape\raggedright\large}{}{0em}{}[\color{black}\titlerule]
+\titlespacing*{\section}{0pt}{11pt}{5pt}
+
+\newcommand{\entry}[4]{%
+  \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \textit{\small #3} & \textit{\small #4} \\
+  \end{tabular*}\par}
+\newcommand{\project}[3]{%
+  \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+    \small\textbf{#1} $|$ \textit{#2} & \small #3 \\
+  \end{tabular*}\par}
+\newenvironment{points}{\begin{itemize}[leftmargin=0.17in,label={\footnotesize\textbullet},itemsep=1.5pt,topsep=2pt,parsep=0pt]\small}{\end{itemize}\vspace{4pt}}
+
+\begin{document}
+
+\begin{center}
+  {\Huge \scshape Mohamed Naveeth M} \\[5pt]
+  \small Theni, Tamil Nadu, India $|$ Open to roles across India, especially Chennai and Bangalore
+  \\[2pt] \href{tel:+916379563641}{+91 6379563641} $|$ \href{mailto:mdnaveeth23@gmail.com}{mdnaveeth23@gmail.com}
+  $|$ \href{https://www.linkedin.com/in/mohamednaveeth23}{linkedin.com/in/mohamednaveeth23}
+  $|$ \href{https://github.com/MdNaveeth2003}{github.com/MdNaveeth2003}
+\end{center}
+
+\section{Summary}
+{\small MSc Artificial Intelligence graduate with a computer science degree and a data science internship. Builds and tests machine learning and analytics projects in Python, SQL, Power BI and Excel. Seeking an AI, data or software role.\par}
+
+\section{Education}
+\entry{Asia Pacific University of Technology \& Innovation (APU)}{Kuala Lumpur, Malaysia}
+      {MSc in Artificial Intelligence, dual degree with De Montfort University (UK)}{Dec 2025 -- Dec 2026}
+\vspace{4pt}
+\entry{B.S. Abdur Rahman Crescent Institute of Science \& Technology}{Chennai, India}
+      {B.Tech in Computer Science and Engineering}{2021 -- 2025}
+
+\section{Experience}
+\entry{Data Science Intern}{Aug 2025 -- Dec 2025}{Besant Technologies}{Chennai, India}
+\begin{points}
+  \item Built a Global Sales Analysis project in Python to predict worldwide video game sales, with a log-transformed target.
+  \item Compared linear regression, ridge, decision tree, random forest and XGBoost models, and tuned the XGBoost model.
+\end{points}
+
+\section{Projects}
+\project{Customer Retention and Revenue Risk}{PostgreSQL, Python, Power BI}{2026}
+\begin{points}
+  \item Analysed over 1 million retail transactions and found 287 high-value customers who had gone quiet.
+  \item Valued them at \pounds 934,885 of spending in their last active year, with 39\% from just 20 customers to contact first.
+  \item Removed 22,523 overlapping rows that would have double-counted \pounds 377,488, and wrote 32 automated tests.
+\end{points}
+\project{Inventory Reorder Planner}{Excel, Python, SQL}{2026}
+\begin{points}
+  \item Built an Excel planner with live formulas that sets reorder points and order quantities for 3,780 products.
+  \item Backtested over 35 weeks: the standard formula met top-product demand 78\% of the time (target 95\%).
+\end{points}
+\project{Traffic Volume Prediction for Smart Cities}{Python, PyTorch, scikit-learn, XGBoost}{2026}
+\begin{points}
+  \item Compared random forest, SVR and XGBoost with LSTM and GRU networks across forecast horizons and training-history lengths, to find when deep learning is worth using.
+\end{points}
+\project{Toxic Comment Classification (group project)}{Python, scikit-learn, Flask}{2026}
+\begin{points}
+  \item Trained a six-label NLP classifier on 159,571 comments, with 0.982 ROC-AUC and 0.568 macro F1 on test data.
+\end{points}
+\project{Fruit Freshness Detection (group project)}{Python, scikit-learn, Streamlit}{2026}
+\begin{points}
+  \item Classified fruit images into six classes using colour and texture features, reaching 98.52\% test accuracy with an SVM.
+\end{points}
+\project{Image Forgery Detection (B.Tech team project)}{Python, CNN, Streamlit}{2025}
+\begin{points}
+  \item Combined error analysis with EfficientNetB3 and CBAM attention in a Streamlit app that detects edited photos.
+\end{points}
+
+\section{Technical Skills}
+{\small
+\textbf{Programming:} Python, SQL, JavaScript, HTML, CSS \\[1.5pt]
+\textbf{Machine Learning:} scikit-learn, XGBoost, PyTorch, Deep Learning, CNN, NLP, Model Evaluation \\[1.5pt]
+\textbf{Data Analytics:} Pandas, NumPy, Matplotlib, Seaborn, Power BI, Excel, PostgreSQL \\[1.5pt]
+\textbf{Tools:} React, Next.js, Flask, Streamlit, APIs, Git, GitHub, Jupyter Notebook, Colab, VS Code \par}
+
+\section{Certifications}
+\begin{points}
+  \item Data Science with GenAI, Besant Technologies (2025)
+  \item Apache Hadoop, Infosys Springboard (2024)
+  \item Full Stack Development, CodeTantra (2024)
+\end{points}
+
+\end{document}
