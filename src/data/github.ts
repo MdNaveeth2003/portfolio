@@ -12,4 +12,9 @@ export const selectedRepos: SelectedRepo[] = [
     description: "An Excel planner for 3,780 products, tested against what actually sold.",
     languages: ["Python", "SQL"],
   },
+  {
+    name: "complaint-operations-dashboard",
+    description: "Who answers customers late, across 1.86 million real complaints. PostgreSQL and Power BI.",
+    languages: ["Python", "SQL"],
+  },
 ];

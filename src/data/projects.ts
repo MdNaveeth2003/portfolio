@@ -167,6 +167,83 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "complaint-operations-dashboard",
+    title: "Complaint operations dashboard",
+    summary:
+      "Shows which companies answer customers late, using 1.86 million real financial complaints in PostgreSQL and Power BI.",
+    categories: ["data-analytics"],
+    featured: true,
+    year: "2026",
+    context: "Personal project",
+    stack: ["SQL", "PostgreSQL", "Power BI", "Python", "Git", "GitHub"],
+    methods: ["Star schema", "Data modelling"],
+    cover: "bars",
+    githubUrl: "https://github.com/MdNaveeth2003/complaint-operations-dashboard",
+    caseStudy: {
+      problem: [
+        "A service team that watches one overall late rate can miss where customers are really being let down. Here, 99.5% of complaints were answered on time, which looked healthy.",
+      ],
+      objective: ["Find out which products and companies answer late, and whether the overall figure is hiding them."],
+      dataset: {
+        text: [
+          "1,859,027 complaints received from April to June 2026, published by the US Consumer Financial Protection Bureau.",
+          "A complaint is what a consumer reported, not a proven fault.",
+        ],
+        sourceName: "Consumer complaint archive, US Consumer Financial Protection Bureau",
+        sourceUrl:
+          "https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/",
+      },
+      methodology: [
+        "Load three monthly files into PostgreSQL unchanged, then build a star schema: one table of complaints linked to company, product, issue and date.",
+        "Compare row counts, late replies and product totals with the original files.",
+        "Separate credit reporting, which is 91% of complaints, and compare late replies across everything else.",
+      ],
+      implementation: [
+        "Python reads the zip files row by row, so 1.86 million complaints load without being unpacked.",
+        "SQL answers the business questions with joins, filtered counts and window functions.",
+        "A three-page Power BI report covers late replies, credit bureaus and a lookup for any company.",
+      ],
+      results: {
+        figures: [
+          { value: "36.5%", label: "of student loan complaints were answered late" },
+          { value: "41%", label: "of late replies came from two student loan names" },
+          { value: "0.5%", label: "overall late rate, which hid the problem" },
+        ],
+        text: [
+          "The recommendation is to track the late rate by product instead of one overall figure, and to start with student loan servicing. The 41% leaves out credit reporting.",
+          "The data says whether a reply was on time, but not how many days it took. One of the two names appears to be a general label for student aid servicers, not a single company.",
+        ],
+      },
+      screenshots: [
+        {
+          src: "/images/projects/complaints-late-replies.png",
+          alt: "Power BI page showing 167,019 complaints, 7,756 late replies and a 4.6% late rate, with bar charts of late replies by company and late rate by product.",
+          caption: "Late replies page: who answers late, and for which products.",
+          width: 1160,
+          height: 640,
+        },
+        {
+          src: "/images/projects/complaints-company-lookup.png",
+          alt: "Power BI page with a company selector, four headline figures, a bar chart of the most common issues and a column chart of complaints per month.",
+          caption: "Company lookup page: one company's complaints, late rate and main issues.",
+          width: 1157,
+          height: 652,
+        },
+      ],
+      challenges: [
+        {
+          challenge: "Credit reporting is 91% of complaints and almost never late, so it hid the problem everywhere else.",
+          solution: "Reported it on its own page and measured late replies without it.",
+        },
+        {
+          challenge: "Complaints ending in relief rose from 24% to 35% in three months, which looked like an industry-wide improvement.",
+          solution: "Split the figure by company. Most of the rise came from one credit bureau, and the data cannot say why.",
+        },
+      ],
+      future: ["Add more months, to separate lasting problems from seasonal ones."],
+    },
+  },
+  {
     slug: "traffic-volume-prediction",
     title: "Traffic volume prediction for smart cities",
     summary:
